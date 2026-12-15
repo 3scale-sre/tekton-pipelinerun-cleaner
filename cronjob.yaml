@@ -1,4 +1,4 @@
-apiVersion: batch/v1beta1
+apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: tekton-pipelinerun-cleaner
@@ -18,7 +18,7 @@ spec:
           serviceAccount: tekton-pipelinerun-cleaner
           containers:
             - name: kubectl
-              image: docker.io/alpine/k8s:1.20.7
+              image: quay.io/3scale-sre/soyuz@sha256:f94ac0aaee1b6627f9d71b097d460f9631f2f3bf36b9b95e9d95322db0b1073a
               env:
                 - name: NUM_TO_KEEP
                   value: "3"

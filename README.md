@@ -1,11 +1,11 @@
 # Tekton Pipelun Cleaner
 
-A simply bash script running in an Alpine docker to clean up completed pipeline runs, keeping up to `NUM_TO_KEEP` instances for each Pipeline.
+A simple bash script running in the 3scale Soyuz CI image (`quay.io/3scale-sre/soyuz`, `bash` + `kubectl`) to clean up completed pipeline runs, keeping up to `NUM_TO_KEEP` instances for each Pipeline.
 
 ```bash
 ...
 - name: kubectl
-  image: docker.io/alpine/k8s:1.20.7
+  image: quay.io/3scale-sre/soyuz@sha256:f94ac0aaee1b6627f9d71b097d460f9631f2f3bf36b9b95e9d95322db0b1073a
   env:
     - name: NUM_TO_KEEP
       value: "3"
@@ -27,9 +27,9 @@ A simply bash script running in an Alpine docker to clean up completed pipeline 
 
 ```bash
 # rbac
-kubectl -f rbac.yaml
+kubectl apply -f rbac.yaml
 # cronjob
-kubectl -f cronjob.yaml
+kubectl apply -f cronjob.yaml
 ```
 
 ## Notes
